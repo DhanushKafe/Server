@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dealership Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Customer Showroom UI -->
+    <div id="showroom-container" class="nui-container hidden">
+        <div class="glass-window">
+            <!-- Left Panel: Sidebar Categories and List -->
+            <div class="window-left">
+                <div class="window-header">
+                    <i class="fa-solid fa-car-side logo-icon"></i>
+                    <h2>PDM Showroom</h2>
+                </div>
+                
+                <!-- Category Tabs -->
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-cat="all">All</button>
+                    <button class="tab-btn" data-cat="super">Super</button>
+                    <button class="tab-btn" data-cat="sports">Sports</button>
+                    <button class="tab-btn" data-cat="suv">SUV</button>
+                    <button class="tab-btn" data-cat="motorcycle">Bikes</button>
+                </div>
+                
+                <!-- Vehicle Grid/List -->
+                <div class="vehicle-list" id="vehicle-list">
+                    <!-- Cards injected here -->
+                </div>
+            </div>
+
+            <!-- Right Panel: Specifications and Purchase -->
+            <div class="window-right">
+                <!-- Empty State -->
+                <div class="right-empty" id="right-empty">
+                    <i class="fa-solid fa-key empty-icon"></i>
+                    <p class="empty-title">Select a Vehicle</p>
+                    <p class="empty-desc">Explore pricing, drivetrain specifications, and performance limits. Start a 30s test drive or proceed with purchase.</p>
+                </div>
+                
+                <!-- Active Details -->
+                <div class="right-details hidden" id="right-details">
+                    <div class="detail-header">
+                        <span id="detail-brand" class="detail-brand">Pegassi</span>
+                        <h1 id="detail-name">Tempesta</h1>
+                        <span class="category-badge" id="detail-category">Supercar</span>
+                    </div>
+                    
+                    <p class="detail-desc" id="detail-desc">A description of the vehicle goes here...</p>
+                    
+                    <!-- Performance Specs -->
+                    <div class="specs-box">
+                        <h3>Performance Matrix</h3>
+                        <!-- Top Speed -->
+                        <div class="spec-row">
+                            <div class="spec-label-row">
+                                <span class="spec-name"><i class="fa-solid fa-gauge-high"></i> Top Speed</span>
+                                <span class="spec-val" id="val-speed">0%</span>
+                            </div>
+                            <div class="spec-bar-bg"><div class="spec-bar-fill" id="fill-speed"></div></div>
+                        </div>
+                        <!-- Acceleration -->
+                        <div class="spec-row">
+                            <div class="spec-label-row">
+                                <span class="spec-name"><i class="fa-solid fa-bolt"></i> Acceleration</span>
+                                <span class="spec-val" id="val-accel">0%</span>
+                            </div>
+                            <div class="spec-bar-bg"><div class="spec-bar-fill" id="fill-accel"></div></div>
+                        </div>
+                        <!-- Braking -->
+                        <div class="spec-row">
+                            <div class="spec-label-row">
+                                <span class="spec-name"><i class="fa-solid fa-circle-stop"></i> Braking</span>
+                                <span class="spec-val" id="val-brake">0%</span>
+                            </div>
+                            <div class="spec-bar-bg"><div class="spec-bar-fill" id="fill-brake"></div></div>
+                        </div>
+                        <!-- Drivetrain -->
+                        <div class="spec-row flex-row">
+                            <span class="spec-name"><i class="fa-solid fa-arrows-up-down-left-right"></i> Drivetrain</span>
+                            <span class="badge-drivetrain" id="badge-drivetrain">AWD</span>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="purchase-box">
+                        <div class="price-row">
+                            <span class="price-label">Purchase Value</span>
+                            <span class="price-amount" id="detail-price">$0</span>
+                        </div>
+                        <div class="actions-row">
+                            <button class="btn-action btn-testdrive" id="btn-testdrive">
+                                <i class="fa-solid fa-hourglass-start"></i> Test Drive (30s)
+                            </button>
+                            <button class="btn-action btn-buy" id="btn-buy">
+                                <i class="fa-solid fa-credit-card"></i> Buy Vehicle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="close-btn" id="btn-close-showroom"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <!-- Dealer Dashboard UI -->
+    <div id="dealer-container" class="nui-container hidden">
+        <div class="glass-window dealer-window">
+            <!-- Sidebar Navigation -->
+            <div class="dealer-sidebar">
+                <div class="dealer-profile">
+                    <i class="fa-solid fa-user-tie dealer-avatar"></i>
+                    <h3>Dealer Desk</h3>
+                    <span class="dealer-role">PDM Manager</span>
+                </div>
+                <div class="dealer-nav">
+                    <button class="nav-btn active" data-panel="dashboard">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" id="nav-btn-sell" data-panel="sell">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Sell Car
+                    </button>
+                    <button class="nav-btn" data-panel="ledger">
+                        <i class="fa-solid fa-receipt"></i> Sales Ledger
+                    </button>
+                    <button class="nav-btn" data-panel="import">
+                        <i class="fa-solid fa-plus"></i> Catalog Prices
+                    </button>
+                    <!-- Boss Only Tab -->
+                    <button class="nav-btn hidden" id="nav-btn-employees" data-panel="employees">
+                        <i class="fa-solid fa-users-gear"></i> Employees
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Contents -->
+            <div class="dealer-content">
+                <!-- Dashboard Panel -->
+                <div class="content-panel" id="panel-dashboard">
+                    <h2>Operations Dashboard</h2>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <i class="fa-solid fa-car stat-icon-blue"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Vehicles Sold</span>
+                                <span class="stat-value" id="stats-total-sold">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-hand-holding-dollar stat-icon-green"></i>
+                            <div class="stat-info">
+                                <span class="stat-label">Gross Revenue</span>
+                                <span class="stat-value" id="stats-total-revenue">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deal Maker Form -->
+                    <div class="deal-maker-box">
+                        <h3>Spawn Floor Vehicle</h3>
+                        <p class="section-desc">Spawn a clean demo vehicle directly onto the showroom floor.</p>
+                        <div class="form-row">
+                            <select id="spawn-car-select">
+                                <!-- Options populated by script -->
+                            </select>
+                            <button class="btn-action btn-buy" id="btn-spawn-showroom">Spawn Showroom Demo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sell Car Offer Panel -->
+                <div class="content-panel hidden" id="panel-sell">
+                    <h2>Initiate Custom Car Sale</h2>
+                    <p class="section-desc">Negotiate pricing and colors directly with a nearby buyer.</p>
+                    <div class="deal-maker-box sell-form-box">
+                        <div class="input-field-group">
+                            <label for="sell-customer-select">Select Nearby Buyer</label>
+                            <select id="sell-customer-select">
+                                <option value="">Scanning for citizens nearby...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-field-group">
+                            <label for="sell-vehicle-select">Select Vehicle</label>
+                            <select id="sell-vehicle-select">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="form-grid-row">
+                            <div class="input-field-group flex-1">
+                                <label for="sell-color-select">Select Paint Finish</label>
+                                <select id="sell-color-select">
+                                    <!-- Colors populated dynamically -->
+                                </select>
+                            </div>
+                            
+                            <div class="input-field-group flex-1">
+                                <label for="sell-price-input">Negotiated Contract Price ($)</label>
+                                <input type="number" id="sell-price-input" placeholder="Price (e.g. 150000)" min="1">
+                            </div>
+                        </div>
+
+                        <div class="form-actions-row">
+                            <button class="btn-action btn-testdrive" id="btn-cancel-sell">Cancel</button>
+                            <button class="btn-action btn-buy" id="btn-submit-sell">Submit Sales Offer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ledger Panel -->
+                <div class="content-panel hidden" id="panel-ledger">
+                    <h2>Recent Sales Ledger</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Citizen Name</th>
+                                    <th>Vehicle Brand</th>
+                                    <th>Model Name</th>
+                                    <th>Plate Number</th>
+                                    <th>Sale Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-tbody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: #64748b; padding: 20px;">No transaction records available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Import/Catalog Modifier Panel -->
+                <div class="content-panel hidden" id="panel-import">
+                    <h2>Catalog Pricing Modifier</h2>
+                    <p class="section-desc">Adjust the showroom price tag or apply global discounts for specific vehicles.</p>
+                    <div class="catalog-list" id="dealer-catalog-list">
+                        <!-- Populated by script -->
+                    </div>
+                </div>
+
+                <!-- Boss Employee Management Panel -->
+                <div class="content-panel hidden" id="panel-employees">
+                    <h2>Dealership HR & Employees Desk</h2>
+                    <p class="section-desc">Recruit nearby citizens, promote workers, or manage dismissals.</p>
+                    <div class="deal-maker-box employees-form-box">
+                        <div class="input-field-group">
+                            <label for="employee-target-select">Select Nearby Citizen</label>
+                            <select id="employee-target-select">
+                                <option value="">Scanning for citizens nearby...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="employee-actions-grid">
+                            <button class="employee-ctrl-btn btn-hire" id="btn-employee-hire">
+                                <i class="fa-solid fa-user-plus"></i> Hire as Recruit
+                            </button>
+                            <button class="employee-ctrl-btn btn-promote" id="btn-employee-promote">
+                                <i class="fa-solid fa-angles-up"></i> Promote to Salesman
+                            </button>
+                            <button class="employee-ctrl-btn btn-fire" id="btn-employee-fire">
+                                <i class="fa-solid fa-user-minus"></i> Dismiss Employee
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="close-btn" id="btn-close-dealer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <!-- Customer Payment Signature Overlay UI -->
+    <div id="payment-container" class="nui-container hidden">
+        <div class="payment-window">
+            <div class="payment-header">
+                <i class="fa-solid fa-file-signature payment-logo"></i>
+                <h2>PDM Vehicle Sales Agreement</h2>
+                <span class="agreement-serial">Document Ref: #PDM-OFFER</span>
+            </div>
+            
+            <div class="payment-summary-box">
+                <p class="summary-desc">Please review the official specifications and negotiated pricing below before signing the transfer agreement.</p>
+                <div class="summary-specs-list">
+                    <div class="summary-row">
+                        <span class="sum-lbl">Dealer Agent:</span>
+                        <span class="sum-val" id="offer-dealer-name">Dealer Name</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="sum-lbl">Vehicle Description:</span>
+                        <span class="sum-val" id="offer-vehicle-desc">Grotti Turismo R</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="sum-lbl">Selected Paint Finish:</span>
+                        <span class="sum-val" id="offer-paint-finish">Classic Black</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span class="sum-lbl">Negotiated Total:</span>
+                        <span class="sum-val" id="offer-price-amount">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method radio selectors -->
+            <div class="payment-methods-box">
+                <h3>Select Funding Account</h3>
+                <div class="methods-grid">
+                    <label class="method-card">
+                        <input type="radio" name="payment-method-radio" value="money" checked>
+                        <div class="card-inner">
+                            <i class="fa-solid fa-wallet card-icon"></i>
+                            <div class="card-text">
+                                <span class="card-title">Cash Account</span>
+                                <span class="card-desc">Deduct from physical wallet</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="method-card">
+                        <input type="radio" name="payment-method-radio" value="bank">
+                        <div class="card-inner">
+                            <i class="fa-solid fa-building-columns card-icon"></i>
+                            <div class="card-text">
+                                <span class="card-title">Bank Draft</span>
+                                <span class="card-desc">Direct electronic bank transfer</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Signature block -->
+            <div class="signature-box">
+                <label for="signature-input">Citizen Signature (Type Full Character Name to Authorize)</label>
+                <div class="signature-input-wrapper">
+                    <i class="fa-solid fa-pen-nib signature-icon"></i>
+                    <input type="text" id="signature-input" placeholder="Type here to sign e.g. John Doe">
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="payment-actions-row">
+                <button class="payment-btn btn-decline" id="btn-payment-decline">
+                    <i class="fa-solid fa-circle-xmark"></i> Decline Offer
+                </button>
+                <button class="payment-btn btn-accept" id="btn-payment-accept">
+                    <i class="fa-solid fa-circle-check"></i> Sign & Finalize Purchase
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Drive HUD Timer Overlay -->
+    <div id="testdrive-hud" class="testdrive-hud hidden">
+        <div class="timer-box">
+            <span class="timer-label"><i class="fa-solid fa-stopwatch timer-pulse"></i> TEST DRIVE TIME REMAINING</span>
+            <span class="timer-val" id="hud-timer-sec">30s</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

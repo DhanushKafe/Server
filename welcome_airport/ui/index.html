@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Welcome Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="welcome-container" class="hidden">
+        <div class="welcome-card">
+            <div class="welcome-header">
+                <i class="fa-solid fa-plane-arrival welcome-icon"></i>
+                <h1>Welcome to Los Santos!</h1>
+                <p>Welcome to Kafe Gamer Roleplay server. Let's get you ready for your journey.</p>
+            </div>
+            
+            <div class="welcome-actions">
+                <div class="action-card" id="claim-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-gift action-icon text-purple"></i>
+                        <div class="action-text">
+                            <h3>Starter Package</h3>
+                            <p>Get $50,000 cash, a cellphone, 20 food, 20 water, and an ID card.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-purple" id="btn-claim">Claim Package</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-motorcycle action-icon text-cyan"></i>
+                        <div class="action-text">
+                            <h3>Free Starter Ride</h3>
+                            <p>Spawn a free Faggio scooter to drive yourself into the city.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-cyan" id="btn-spawn">Spawn Scooter</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-location-dot action-icon text-green"></i>
+                        <div class="action-text">
+                            <h3>Go to City Center</h3>
+                            <p>Teleport directly to Legion Square (the main hub of the city).</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-green" id="btn-teleport">Teleport Now</button>
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                <p>Press <span class="key">ESC</span> or click close to exit</p>
+                <button class="btn-close" id="btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rental-container" class="hidden">
+        <div class="welcome-card">
+            <div class="welcome-header">
+                <i class="fa-solid fa-car welcome-icon"></i>
+                <h1>Airport Vehicle Rentals</h1>
+                <p>Need a ride to explore the city? Rent a temporary vehicle below.</p>
+            </div>
+            
+            <div class="welcome-actions">
+                <div class="action-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-motorcycle action-icon text-cyan"></i>
+                        <div class="action-text">
+                            <h3>Faggio Scooter</h3>
+                            <p>Great for solo navigation. Price: $100</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-cyan btn-rent" data-vehicle="faggio" data-price="100">Rent Scooter</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-car action-icon text-purple"></i>
+                        <div class="action-text">
+                            <h3>Blista Compact</h3>
+                            <p>A reliable hatchback for getting around. Price: $300</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-purple btn-rent" data-vehicle="blista" data-price="300">Rent Blista</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-info">
+                        <i class="fa-solid fa-car-side action-icon text-green"></i>
+                        <div class="action-text">
+                            <h3>Sultan Sport</h3>
+                            <p>Fast and handles well on city streets. Price: $600</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-green btn-rent" data-vehicle="sultan" data-price="600">Rent Sultan</button>
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                <p>Press <span class="key">ESC</span> or click close to exit</p>
+                <button class="btn-close" id="btn-rental-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="rental-timer-container" class="hidden">
+        <div class="timer-card">
+            <i class="fa-solid fa-clock timer-icon"></i>
+            <div class="timer-info">
+                <span class="timer-label">Rental Vehicle</span>
+                <span id="timer-text">30:00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

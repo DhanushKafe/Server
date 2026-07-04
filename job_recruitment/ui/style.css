@@ -1,0 +1,429 @@
+/* Job Recruitment Portal — Premium Glassmorphic Dark Theme */
+
+:root {
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --card-bg: rgba(12, 18, 36, 0.97);
+    --glass: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.1);
+
+    /* Job accent colours — swapped via JS */
+    --accent: #1a6bff;
+    --accent-glow: rgba(26, 107, 255, 0.25);
+    --accent-dark: #0f47cc;
+    --badge-bg: rgba(26, 107, 255, 0.15);
+
+    --green: #00d68f;
+    --red: #ff4560;
+    --yellow: #ffb300;
+    --text-primary: #e8edf8;
+    --text-muted: rgba(200, 215, 255, 0.5);
+    --radius: 18px;
+    --font: 'Outfit', sans-serif;
+}
+
+/* === JOB THEME OVERRIDES (set via data attribute) === */
+[data-theme="police"] { --accent:#1a6bff; --accent-glow:rgba(26,107,255,0.25); --accent-dark:#0f47cc; --badge-bg:rgba(26,107,255,0.15); }
+[data-theme="ambulance"] { --accent:#00c9a7; --accent-glow:rgba(0,201,167,0.25); --accent-dark:#009e84; --badge-bg:rgba(0,201,167,0.15); }
+[data-theme="dealer"] { --accent:#f59e0b; --accent-glow:rgba(245,158,11,0.25); --accent-dark:#c97c05; --badge-bg:rgba(245,158,11,0.15); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    font-family: var(--font);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* =============================================
+   BACKDROP
+============================================= */
+.offer-backdrop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-overlay);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+/* =============================================
+   OFFER CARD
+============================================= */
+.offer-card {
+    width: 640px;
+    max-width: 94vw;
+    max-height: 90vh;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 50px var(--accent-glow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* =============================================
+   HEADER
+============================================= */
+.offer-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 26px 28px 20px;
+    background: linear-gradient(135deg, var(--badge-bg), transparent);
+    border-bottom: 1px solid var(--border);
+}
+
+.dept-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--badge-bg);
+    border: 1.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.offer-from {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+}
+
+.offer-dept {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.offer-rank-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    background: var(--badge-bg);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+}
+
+/* =============================================
+   DETAILS STRIP
+============================================= */
+.offer-details-strip {
+    display: flex;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--glass);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.detail-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.detail-pill i {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+/* =============================================
+   TERMS SECTION
+============================================= */
+.terms-section {
+    padding: 18px 28px 0;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.terms-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.terms-title i { color: var(--accent); }
+
+.terms-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+    max-height: 180px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+}
+
+.terms-scroll::-webkit-scrollbar { width: 3px; }
+.terms-scroll::-webkit-scrollbar-track { background: transparent; }
+.terms-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+.term-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+}
+
+.term-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--badge-bg);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.term-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.term-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* =============================================
+   SIGNATURE SECTION
+============================================= */
+.signature-section {
+    padding: 16px 28px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--glass);
+}
+
+.sig-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.sig-label i { color: var(--accent); }
+
+.sig-input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    outline: none;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+}
+
+.sig-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: rgba(0,0,0,0.4);
+}
+
+.sig-input.signed {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(0, 214, 143, 0.15);
+    color: var(--green);
+}
+
+.sig-note {
+    font-size: 11px;
+    color: rgba(200,215,255,0.3);
+    line-height: 1.4;
+}
+
+/* =============================================
+   ACTION BUTTONS
+============================================= */
+.offer-actions {
+    display: flex;
+    gap: 12px;
+    padding: 18px 28px;
+}
+
+.btn-decline {
+    flex: 1;
+    padding: 13px;
+    background: rgba(255,69,96,0.08);
+    border: 1.5px solid rgba(255,69,96,0.3);
+    border-radius: 12px;
+    color: var(--red);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-decline:hover {
+    background: rgba(255,69,96,0.18);
+    border-color: var(--red);
+    transform: translateY(-1px);
+}
+
+.btn-accept {
+    flex: 2;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-accept:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--accent-glow);
+}
+
+.btn-accept:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =============================================
+   CONFIRMATION CARD
+============================================= */
+.confirm-card {
+    width: 420px;
+    max-width: 90vw;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px 36px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 40px rgba(0,214,143,0.15);
+}
+
+.confirm-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.confirm-icon.success {
+    background: rgba(0,214,143,0.12);
+    border: 2px solid var(--green);
+    color: var(--green);
+    box-shadow: 0 0 30px rgba(0,214,143,0.2);
+}
+
+.confirm-icon.declined {
+    background: rgba(255,69,96,0.12);
+    border: 2px solid var(--red);
+    color: var(--red);
+    box-shadow: 0 0 30px rgba(255,69,96,0.2);
+}
+
+.confirm-card h2 {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.confirm-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+.confirm-sig-display {
+    margin-top: 8px;
+    padding: 10px 20px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.5px;
+    min-width: 200px;
+}
+
+/* =============================================
+   ANIMATIONS
+============================================= */
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideUp {
+    from { opacity:0; transform: translateY(30px) scale(0.96); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+}

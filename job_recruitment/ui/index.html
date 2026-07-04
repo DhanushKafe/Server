@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employment Offer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- =============================================
+         TERMS & CONDITIONS OFFER OVERLAY
+    ============================================= -->
+    <div id="offer-container" class="hidden">
+        <div class="offer-backdrop">
+            <div class="offer-card">
+
+                <!-- Header -->
+                <div class="offer-header" id="offer-header">
+                    <div class="dept-badge" id="dept-badge">
+                        <i id="dept-icon" class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="offer-title-block">
+                        <p class="offer-from" id="offer-from">Employment Offer from</p>
+                        <h1 class="offer-dept" id="offer-dept">Los Santos Police Department</h1>
+                        <span class="offer-rank-badge" id="offer-rank-badge">Cadet — Grade 0</span>
+                    </div>
+                </div>
+
+                <!-- Job Details Strip -->
+                <div class="offer-details-strip">
+                    <div class="detail-pill">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span id="detail-job">Police Officer</span>
+                    </div>
+                    <div class="detail-pill">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <span id="detail-salary">Starting Salary</span>
+                    </div>
+                    <div class="detail-pill">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="detail-location">Los Santos</span>
+                    </div>
+                </div>
+
+                <!-- Terms Scroll -->
+                <div class="terms-section">
+                    <h3 class="terms-title"><i class="fa-solid fa-scroll"></i> Terms & Conditions of Employment</h3>
+                    <div class="terms-scroll" id="terms-scroll">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Signature Section -->
+                <div class="signature-section">
+                    <label for="sig-input" class="sig-label">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        Sign your full name to accept this offer:
+                    </label>
+                    <input
+                        type="text"
+                        id="sig-input"
+                        class="sig-input"
+                        placeholder="Type your full name as digital signature..."
+                        maxlength="60"
+                        autocomplete="off"
+                    >
+                    <p class="sig-note">By signing, you acknowledge that you have read and agree to all terms stated above.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="offer-actions">
+                    <button id="btn-decline" class="btn-decline">
+                        <i class="fa-solid fa-xmark"></i> Decline Offer
+                    </button>
+                    <button id="btn-accept" class="btn-accept" disabled>
+                        <i class="fa-solid fa-pen-nib"></i> Accept & Sign
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =============================================
+         CONFIRMATION SCREEN (after signing)
+    ============================================= -->
+    <div id="confirm-container" class="hidden">
+        <div class="offer-backdrop">
+            <div class="confirm-card">
+                <div class="confirm-icon success" id="confirm-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h2 id="confirm-title">Welcome to the Team!</h2>
+                <p id="confirm-msg">You have successfully joined the department. Report to your superior officer.</p>
+                <div class="confirm-sig-display" id="confirm-sig-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

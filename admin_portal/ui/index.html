@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafe Gamer Addon Admin Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="portal-container" class="hidden">
+        <div class="portal-window">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fa-solid fa-gauge-high logo-icon"></i>
+                    <div class="logo-text">
+                        <h2>Kafe Gamer</h2>
+                        <p>Developer Testing Portal</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-tab="dashboard">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-tab="superpowers">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Superpowers</span>
+                    </li>
+                    <li class="nav-item" data-tab="addons">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <span>Addon Utilities</span>
+                    </li>
+                    <li class="nav-item" data-tab="vehicles">
+                        <i class="fa-solid fa-car"></i>
+                        <span>Addon Vehicles</span>
+                    </li>
+                    <li class="nav-item" data-tab="jobs">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>City Jobs</span>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <p>Press <span class="key-tag">F10</span> or <span class="key-tag">ESC</span></p>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <button class="close-btn" id="portal-close"><i class="fa-solid fa-xmark"></i></button>
+
+                <!-- TAB: DASHBOARD -->
+                <div class="tab-pane active" id="dashboard">
+                    <h2 class="tab-title">Quick Actions & Server Controls</h2>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Give Cash Card -->
+                        <div class="content-card">
+                            <h3><i class="fa-solid fa-wallet card-icon text-green"></i> Give Money (Self)</h3>
+                            <p class="card-desc">Instantly add cash to your active character character.</p>
+                            <div class="btn-grid">
+                                <button class="btn btn-green btn-cash" data-amount="1000">+$1k Cash</button>
+                                <button class="btn btn-green btn-cash" data-amount="10000">+$10k Cash</button>
+                                <button class="btn btn-green btn-cash" data-amount="50000">+$50k Cash</button>
+                            </div>
+                            <div class="custom-input-group">
+                                <input type="number" id="custom-cash-input" placeholder="Custom Amount" min="1">
+                                <button class="btn btn-green" id="btn-custom-cash">Give</button>
+                            </div>
+                        </div>
+
+                        <!-- Time Sync Card -->
+                        <div class="content-card">
+                            <h3><i class="fa-solid fa-clock card-icon text-cyan"></i> Server Time Controls</h3>
+                            <p class="card-desc">Modify and sync server hour and minute parameters.</p>
+                            <div class="time-controls">
+                                <div class="time-input-row">
+                                    <input type="number" id="time-hour" placeholder="Hour (0-23)" min="0" max="23">
+                                    <input type="number" id="time-minute" placeholder="Min (0-59)" min="0" max="59">
+                                    <button class="btn btn-cyan" id="btn-set-time">Apply</button>
+                                </div>
+                                <button class="btn btn-outline-cyan" id="btn-freeze-time">Toggle Freeze Time</button>
+                            </div>
+                        </div>
+
+                        <!-- Weather Sync Card -->
+                        <div class="content-card">
+                            <h3><i class="fa-solid fa-cloud-sun card-icon text-purple"></i> Server Weather Controls</h3>
+                            <p class="card-desc">Select and sync server weather configurations.</p>
+                            <div class="weather-controls">
+                                <select id="weather-select">
+                                    <option value="EXTRASUNNY">Extra Sunny</option>
+                                    <option value="CLEAR">Clear</option>
+                                    <option value="NEUTRAL">Neutral</option>
+                                    <option value="SMOG">Smog</option>
+                                    <option value="FOGGY">Foggy</option>
+                                    <option value="OVERCAST">Overcast</option>
+                                    <option value="CLOUDS">Clouds</option>
+                                    <option value="CLEARING">Clearing</option>
+                                    <option value="RAIN">Rain</option>
+                                    <option value="THUNDER">Thunder</option>
+                                    <option value="SNOW">Snow</option>
+                                    <option value="BLIZZARD">Blizzard</option>
+                                    <option value="XMAS">Christmas</option>
+                                    <option value="HALLOWEEN">Halloween</option>
+                                </select>
+                                <div class="weather-btn-row">
+                                    <button class="btn btn-purple" id="btn-set-weather">Set Weather</button>
+                                    <button class="btn btn-outline-purple" id="btn-freeze-weather">Freeze Weather</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weapons Spawner Card -->
+                        <div class="content-card">
+                            <h3><i class="fa-solid fa-gun card-icon text-pink"></i> Weapons Spawner</h3>
+                            <p class="card-desc">Instantly equip testing weapons and ammo.</p>
+                            <div class="btn-grid">
+                                <button class="btn btn-pink btn-weapon" data-weapon="WEAPON_PISTOL">Pistol</button>
+                                <button class="btn btn-pink btn-weapon" data-weapon="WEAPON_SPECIALCARBINE">Carbine</button>
+                                <button class="btn btn-pink btn-weapon" data-weapon="WEAPON_HEAVYSNIPER">Sniper</button>
+                                <button class="btn btn-pink btn-weapon" data-weapon="WEAPON_RPG">RPG</button>
+                            </div>
+                            <button class="btn btn-outline-pink" id="btn-clear-weapons" style="width: 100%; margin-top: 10px;">Clear All Weapons</button>
+                        </div>
+
+                        <!-- Vehicle Modifiers Card -->
+                        <div class="content-card">
+                            <h3><i class="fa-solid fa-screwdriver-wrench card-icon text-orange"></i> Vehicle Modifiers</h3>
+                            <p class="card-desc">Modify your currently occupied vehicle.</p>
+                            <div class="btn-grid">
+                                <button class="btn btn-orange" id="btn-veh-repair">Repair & Clean</button>
+                                <button class="btn btn-orange" id="btn-veh-upgrade">Max Performance</button>
+                                <button class="btn btn-outline-orange" id="btn-veh-delete">Delete Vehicle</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: SUPERPOWERS -->
+                <div class="tab-pane" id="superpowers">
+                    <h2 class="tab-title">Superpowers Test Console</h2>
+                    <p class="tab-desc">Toggle the various superpowers. Ensure you are on foot to toggle the NUI UI menu.</p>
+                    
+                    <div class="power-grid">
+                        <button class="btn-power" data-cmd="speed"><i class="fa-solid fa-gauge-simple-high"></i> Speed Force</button>
+                        <button class="btn-power" data-cmd="fly"><i class="fa-solid fa-feather-pointed"></i> Flight Mode</button>
+                        <button class="btn-power" data-cmd="thunder"><i class="fa-solid fa-bolt-lightning"></i> Thunder God</button>
+                        <button class="btn-power" data-cmd="lasers"><i class="fa-solid fa-eye-evil"></i> Laser Eyes</button>
+                        <button class="btn-power" data-cmd="water"><i class="fa-solid fa-water"></i> Hydro King</button>
+                        <button class="btn-power" data-cmd="pyro"><i class="fa-solid fa-fire"></i> Human Torch</button>
+                        <button class="btn-power" data-cmd="undead"><i class="fa-solid fa-skull"></i> Necromancy</button>
+                        <button class="btn-power" data-cmd="blackhole"><i class="fa-solid fa-circle-nodes"></i> Gravity Well</button>
+                        <button class="btn-power" data-cmd="blink"><i class="fa-solid fa-arrow-trend-up"></i> Blink Teleport</button>
+                        <button class="btn-power" data-cmd="freeze"><i class="fa-solid fa-snowflake"></i> Time Stop</button>
+                        <button class="btn-power" data-cmd="telek"><i class="fa-solid fa-hand-holding-hand"></i> Telekinesis</button>
+                        <button class="btn-power" data-cmd="ghost"><i class="fa-solid fa-ghost"></i> Ghost Mode</button>
+                        <button class="btn-power" data-cmd="titan"><i class="fa-solid fa-up-down-left-right"></i> Titan Mode</button>
+                        <button class="btn-power" data-cmd="earth"><i class="fa-solid fa-mountain"></i> Earth Bending</button>
+                        <button class="btn-power" data-cmd="pulse"><i class="fa-solid fa-circle-dot"></i> Gravity Pulse</button>
+                        <button class="btn-power" data-cmd="invincible"><i class="fa-solid fa-shield-halved"></i> Invincibility</button>
+                        <button class="btn-power" data-cmd="meteor"><i class="fa-solid fa-meteor"></i> Meteor Strike</button>
+                        <button class="btn-power" data-cmd="shield"><i class="fa-solid fa-circle-notch"></i> Force Field</button>
+                        <button class="btn-power" data-cmd="magneto"><i class="fa-solid fa-magnet"></i> Magneto Mode</button>
+                        <button class="btn-power" data-cmd="hulk"><i class="fa-solid fa-hand-fist"></i> Hulk Mode</button>
+                        <button class="btn-power" data-cmd="fireman"><i class="fa-solid fa-fire-extinguisher"></i> Fireman</button>
+                        <button class="btn-power" data-cmd="autokiller"><i class="fa-solid fa-robot"></i> Auto Killer AI</button>
+                        <button class="btn-power" data-cmd="bodyguard"><i class="fa-solid fa-people-group"></i> Bikini Bodyguards</button>
+                        <button class="btn-power btn-menu" data-cmd="menu"><i class="fa-solid fa-bars-staggered"></i> Toggle Powers Menu</button>
+                        <button class="btn-power btn-menu" data-cmd="uifix"><i class="fa-solid fa-wrench"></i> Force Open UI</button>
+                    </div>
+                </div>
+
+                <!-- TAB: ADDONS -->
+                <div class="tab-pane" id="addons">
+                    <h2 class="tab-title">Gameplay Addons Console</h2>
+                    <p class="tab-desc">Launch, clear, or configure custom server scripts and events.</p>
+                    
+                    <div class="addons-grid">
+                        <!-- Autodrive -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-compass text-cyan"></i> Autodrive Script</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-cyan btn-run" data-cmd="autodrive">Autodrive to Waypoint</button>
+                                <button class="btn btn-cyan btn-run" data-cmd="drive">Wander Drive</button>
+                                <button class="btn btn-cyan btn-run" data-cmd="autodrivewall">Autodrive Wall Travel</button>
+                                <button class="btn btn-outline-cyan btn-run" data-cmd="stopdrive">Stop Drive</button>
+                            </div>
+                        </div>
+
+                        <!-- Escort -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-shield-cat text-purple"></i> Convoy Escort</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-purple btn-run" data-cmd="escort">Spawn Escort</button>
+                                <button class="btn btn-outline-purple btn-run" data-cmd="stopescort">Stop Escort</button>
+                            </div>
+                        </div>
+
+                        <!-- Giant Pets -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-dog text-green"></i> Giant Pets</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-green btn-run" data-cmd="pets">Show Pets Info</button>
+                                <button class="btn btn-green btn-run" data-cmd="pet lion">Spawn Lion</button>
+                                <button class="btn btn-green btn-run" data-cmd="pet husky">Spawn Husky</button>
+                                <button class="btn btn-green btn-run" data-cmd="pet monkey">Spawn Monkey</button>
+                            </div>
+                        </div>
+
+                        <!-- Campaign Rally -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-bullhorn text-orange"></i> Campaign Rally</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-orange btn-run" data-cmd="campaign">Start Campaign Rally</button>
+                                <button class="btn btn-outline-orange btn-run" data-cmd="stopcampaign">Stop Campaign Rally</button>
+                            </div>
+                        </div>
+
+                        <!-- Teleport Presets -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-location-arrow text-cyan"></i> Teleport Presets</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-cyan" id="btn-tp-waypoint">TP to Waypoint</button>
+                                <button class="btn btn-cyan btn-tp-preset" data-preset="airport">Airport</button>
+                                <button class="btn btn-cyan btn-tp-preset" data-preset="legion">Legion Square</button>
+                                <button class="btn btn-cyan btn-tp-preset" data-preset="sandyshores">Sandy Shores</button>
+                                <button class="btn btn-cyan btn-tp-preset" data-preset="paletobay">Paleto Bay</button>
+                            </div>
+                        </div>
+
+                        <!-- NPC & Traffic Controls -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-users-gear text-purple"></i> NPC & Traffic Controls</h4>
+                            <div class="slider-control-row" style="margin-top: 10px;">
+                                <span style="font-size: 13px; color: #94a3b8; display: flex; justify-content: space-between;">
+                                    <span>Traffic Density:</span>
+                                    <span id="traffic-density-val" style="color: #c084fc; font-weight: 700;">100%</span>
+                                </span>
+                                <input type="range" id="traffic-density-slider" min="0" max="100" value="100" style="width: 100%; margin-top: 8px; cursor: pointer;">
+                            </div>
+                        </div>
+
+                        <!-- Others -->
+                        <div class="addon-card-item">
+                            <h4><i class="fa-solid fa-sliders text-pink"></i> Miscellaneous Addons</h4>
+                            <div class="addon-actions">
+                                <button class="btn btn-pink btn-run" data-cmd="shrink">Toggle Shrink Ray</button>
+                                <button class="btn btn-pink btn-run" data-cmd="drone">Toggle Drone Camera</button>
+                                <button class="btn btn-pink btn-run" data-cmd="chaos">Toggle Chaos Event</button>
+                                <button class="btn btn-pink btn-run" data-cmd="tsunamiinfo">Tsunami Info</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: VEHICLES -->
+                <div class="tab-pane" id="vehicles">
+                    <h2 class="tab-title">Spawn Addon Vehicles</h2>
+                    <p class="tab-desc">Select a vehicle model to spawn and immediately warp inside.</p>
+                    
+                    <div class="vehicles-grid">
+                        <div class="veh-card" data-model="z1f">
+                            <i class="fa-solid fa-truck-monster veh-icon text-cyan"></i>
+                            <h4>Custom Super Van</h4>
+                            <p class="veh-model-tag">z1f</p>
+                            <button class="btn btn-cyan btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="CyberTruckV">
+                            <i class="fa-solid fa-truck veh-icon text-purple"></i>
+                            <h4>Tesla Cybertruck</h4>
+                            <p class="veh-model-tag">CyberTruckV</p>
+                            <button class="btn btn-purple btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="furia">
+                            <i class="fa-solid fa-car-side veh-icon text-pink"></i>
+                            <h4>Ferrari Furia</h4>
+                            <p class="veh-model-tag">furia</p>
+                            <button class="btn btn-pink btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="jester">
+                            <i class="fa-solid fa-car-side veh-icon text-green"></i>
+                            <h4>Toyota Jester</h4>
+                            <p class="veh-model-tag">jester</p>
+                            <button class="btn btn-green btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="vigero">
+                            <i class="fa-solid fa-car-side veh-icon text-orange"></i>
+                            <h4>Chevrolet Vigero</h4>
+                            <p class="veh-model-tag">vigero</p>
+                            <button class="btn btn-orange btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="gstap3">
+                            <i class="fa-solid fa-motorcycle veh-icon text-cyan"></i>
+                            <h4>Custom Bike</h4>
+                            <p class="veh-model-tag">gstap3</p>
+                            <button class="btn btn-cyan btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="ksd">
+                            <i class="fa-solid fa-car veh-icon text-purple"></i>
+                            <h4>Custom Car</h4>
+                            <p class="veh-model-tag">ksd</p>
+                            <button class="btn btn-purple btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                        <div class="veh-card" data-model="epic_mc">
+                            <i class="fa-solid fa-truck veh-icon text-orange"></i>
+                            <h4>Custom Truck</h4>
+                            <p class="veh-model-tag">epic_mc</p>
+                            <button class="btn btn-orange btn-spawn-veh">Spawn & Drive</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: JOBS -->
+                <div class="tab-pane" id="jobs">
+                    <h2 class="tab-title">City Jobs Management</h2>
+                    <p class="tab-desc">Self-assign any job in the city to test features, interactions, and operations.</p>
+                    
+                    <div class="jobs-grid">
+                        <!-- Police Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-shield-halved job-icon text-cyan"></i>
+                                <div>
+                                    <h4>Police Department</h4>
+                                    <span class="keyword-badge">Keyword: police</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Press <span class="key-tag">F6</span> to open Police Actions Menu (Handcuff, Search, Fine, Escort, Impound vehicle, etc.).</li>
+                                    <li>Enter a Police Vehicle to access the Police MDT/database.</li>
+                                    <li>Go to the Police Station to access lockers, armory, and police garage.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-cyan btn-set-job" data-job="police" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-cyan btn-set-job" data-job="police" data-grade="4">Boss (Grade 4)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ambulance Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-user-doctor job-icon text-pink"></i>
+                                <div>
+                                    <h4>Ambulance / EMS</h4>
+                                    <span class="keyword-badge">Keyword: ambulance</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Press <span class="key-tag">F6</span> to open Billing / Medical interaction menu (Heal small injuries, revive down players).</li>
+                                    <li>Go to the Hospital pharmacy/lockers to change clothes or grab medical supplies.</li>
+                                    <li>Go to the Hospital garage to spawn ambulances.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-pink btn-set-job" data-job="ambulance" data-grade="0">Ambulance (Grade 0)</button>
+                                    <button class="btn btn-pink btn-set-job" data-job="ambulance" data-grade="3">Boss (Grade 3)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sports Dealership Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-car-side job-icon text-orange"></i>
+                                <div>
+                                    <h4>Sports Dealership</h4>
+                                    <span class="keyword-badge">Keyword: cardealer</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Go to Simeon's PDM dealership to access the boss desk.</li>
+                                    <li>Approach the catalog desk to display, sell, or finance sports vehicles to customers.</li>
+                                    <li>Toggle Duty at the locker area inside the PDM showroom.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-orange btn-set-job" data-job="cardealer" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-orange btn-set-job" data-job="cardealer" data-grade="3">Boss (Grade 3)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Luxury Dealership Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-gem job-icon text-purple"></i>
+                                <div>
+                                    <h4>Luxury Dealership</h4>
+                                    <span class="keyword-badge">Keyword: bikedealer</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Go to Alta/Rockford Hills Luxury showroom (dip_cardealer MLO).</li>
+                                    <li>Interact with the desk ped to open the luxury catalog and manage vehicles.</li>
+                                    <li>Go to the back office to access boss management and invoice operations.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-purple btn-set-job" data-job="bikedealer" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-purple btn-set-job" data-job="bikedealer" data-grade="3">Boss (Grade 3)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Premium Dealership Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-crown job-icon text-cyan"></i>
+                                <div>
+                                    <h4>Premium Dealership</h4>
+                                    <span class="keyword-badge">Keyword: classicdealer</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Go to West Rockford Hills showroom (patoche_free_cardealer MLO).</li>
+                                    <li>Interact with the desk ped to browse classic/premium catalog and customize vehicles.</li>
+                                    <li>Manage employees, finance contracts, and showroom inventory at the desk.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-cyan btn-set-job" data-job="classicdealer" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-cyan btn-set-job" data-job="classicdealer" data-grade="3">Boss (Grade 3)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mechanic Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-wrench job-icon text-orange"></i>
+                                <div>
+                                    <h4>Mechanic Department</h4>
+                                    <span class="keyword-badge">Keyword: mechanic</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Press <span class="key-tag">F6</span> to open Mechanic Actions Menu (Repair, Clean, Impound, Flatbed, etc.).</li>
+                                    <li>Use items like <span class="keyword-badge">repairkit</span> or <span class="keyword-badge">blowtorch</span> to repair vehicles on-site.</li>
+                                    <li>Visit the Mechanic shop to customize vehicles or access lockers and society stash.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-orange btn-set-job" data-job="mechanic" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-orange btn-set-job" data-job="mechanic" data-grade="4">Boss (Grade 4)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Taxi Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-taxi job-icon text-yellow"></i>
+                                <div>
+                                    <h4>Taxi Driver</h4>
+                                    <span class="keyword-badge">Keyword: taxi</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Press <span class="key-tag">F6</span> to open Taxi Job menu (Start mission, Request customer, Bill customer).</li>
+                                    <li>Visit the Taxi depot to retrieve taxi vehicles or manage society accounts.</li>
+                                    <li>Perform NPC driving missions to earn extra cash while waiting for players.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-yellow btn-set-job" data-job="taxi" data-grade="0">Recruit (Grade 0)</button>
+                                    <button class="btn btn-yellow btn-set-job" data-job="taxi" data-grade="3">Boss (Grade 3)</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Unemployed Card -->
+                        <div class="job-card">
+                            <div class="job-card-header">
+                                <i class="fa-solid fa-user-xmark job-icon text-gray"></i>
+                                <div>
+                                    <h4>Unemployed</h4>
+                                    <span class="keyword-badge">Keyword: unemployed</span>
+                                </div>
+                            </div>
+                            <div class="job-card-body">
+                                <h5>Job Usages & Keypresses:</h5>
+                                <ul>
+                                    <li>Job center locations can be found on the map to choose default jobs.</li>
+                                    <li>Claim government welfare payments every paycheck cycle.</li>
+                                    <li>No specific controls or keys mapped. Free citizen mode.</li>
+                                </ul>
+                                <div class="job-btn-row">
+                                    <button class="btn btn-gray btn-set-job" data-job="unemployed" data-grade="0">Set Unemployed</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
